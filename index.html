@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chore0 - AI Automation for Seamless Workflows</title>
+  <link rel="icon" type="image/png" href="chore.png">
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.20.15/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    function Navbar() {
+      return (
+        <nav className="bg-teal-700 text-white p-4 fixed w-full z-10">
+          <div className="container mx-auto flex justify-between items-center">
+
+            <h1 className="text-2xl font-bold">Chore0</h1>
+            <div className="space-x-4">
+              <a href="#features" className="hover:text-gray-300">Features</a>
+              <a href="#about" className="hover:text-gray-300">About</a>
+              <a href="#contact" className="hover:text-gray-300">Contact</a>
+            </div>
+          </div>
+        </nav>
+      );
+    }
+
+    function Hero() {
+      return (
+        <section className="relative bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-20 text-center">
+          <img
+            src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=format&fit=crop&w=1920&q=80"
+            alt="AI automation interface"
+            className="absolute inset-0 w-full h-full object-cover opacity-30"
+            loading="lazy"
+          />
+          <div className="container mx-auto relative z-10">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">Automate with Chore0</h2>
+            <p className="text-lg md:text-xl mb-6">Revolutionize your workflows with AI voice assistants and VLM-powered credential automation.</p>
+            <a href="#contact" className="bg-white text-teal-600 font-semibold py-2 px-6 rounded-full hover:bg-gray-200">Get Started</a>
+          </div>
+        </section>
+      );
+    }
+
+    function Features() {
+      const features = [
+        {
+          title: "AI Voice Assistant",
+          description: "Control your workflows with natural voice commands, making task management intuitive and efficient.",
+          icon: "🎙️",
+          image: "https://images.pexels.com/photos/159888/pexels-photo-159888.jpeg?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          title: "Seamless Workflows",
+          description: "Integrate and automate repetitive tasks to streamline your daily operations with ease.",
+          icon: "⚙️",
+          image: "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          title: "VLM Credential Automation",
+          description: "Securely automate credential setup using our advanced Vision Language Model technology.",
+          icon: "🔒",
+          image: "https://images.pexels.com/photos/5380792/pexels-photo-5380792.jpeg?auto=format&fit=crop&w=600&q=80",
+        },
+      ];
+
+      return (
+        <section id="features" className="py-16 bg-white">
+          <div className="container mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-8">Why Choose Chore0?</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {features.map((feature, index) => (
+                <div key={index} className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+                  <img
+                    src={feature.image}
+                    alt={feature.title}
+                    className="w-full h-40 object-cover rounded-t-lg mb-4"
+                    loading="lazy"
+                  />
+                  <div className="text-4xl mb-4">{feature.icon}</div>
+                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-gray-600">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section id="about" className="py-16">
+          <div className="container mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-8">About Chore0</h2>
+            <img
+              src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=format&fit=crop&w=800&q=80"
+              alt="Team collaborating on AI automation"
+              className="w-full max-w-2xl mx-auto h-64 object-cover rounded-lg mb-6"
+              loading="lazy"
+            />
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Chore0 is your partner in automation, leveraging cutting-edge AI voice assistants and Vision Language Models to simplify workflows and secure credential management. Our mission is to make your work smarter, faster, and more efficient.
+            </p>
+          </div>
+        </section>
+      );
+    }
+
+    function Contact() {
+      return (
+        <section id="contact" className="py-16 bg-teal-50">
+          <div className="container mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-8">Get in Touch</h2>
+            <p className="text-lg text-gray-600 mb-6">Ready to automate your workflows? Contact us to learn more!</p>
+            <div className="max-w-md mx-auto">
+              <form action="https://formspree.io/f/manjbyqe" method="POST" className="space-y-4">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                  className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600"
+                />
+                <button 
+                  type="submit"
+                  className="bg-teal-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-teal-700 w-full"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="bg-teal-800 text-white py-6">
+          <div className="container mx-auto text-center">
+            <p>© 2025 Chore0. All rights reserved.</p>
+            <div className="mt-4 space-x-4">
+              <a href="./privacy.html" className="hover:text-gray-300">Privacy Policy</a>
+              <a href="./terms.html" className="hover:text-gray-300">Terms of Service</a>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      return (
+        <div>
+          <Navbar />
+          <Hero />
+          <Features />
+          <About />
+          <Contact />
+          <Footer />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
